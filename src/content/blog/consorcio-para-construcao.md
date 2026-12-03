@@ -4,7 +4,6 @@ seo_title: "Consórcio para construção: como funciona [2026]"
 summary: "Veja como funciona o consórcio para construção: terreno, projeto, liberação do crédito por etapas, exemplo de parcela e cuidados."
 date: 2026-12-02
 hora: "07:30"
-agendada: true
 category: imovel
 keyword: "consórcio para construção"
 cover: "/img/blog/consorcio-para-construcao-capa.webp"
