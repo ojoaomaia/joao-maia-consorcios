@@ -4,7 +4,6 @@ seo_title: "Desistir do consórcio: quando recebo o dinheiro [2026]"
 summary: "Vai desistir do consórcio? Veja quando o dinheiro volta, o que é descontado, o direito de arrependimento e as alternativas à desistência."
 date: 2026-12-07
 hora: "07:30"
-agendada: true
 category: comparativo
 keyword: "desistir do consórcio"
 cover: "/img/blog/desistir-do-consorcio-capa.webp"
