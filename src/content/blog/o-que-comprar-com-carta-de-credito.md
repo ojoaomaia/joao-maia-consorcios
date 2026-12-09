@@ -4,7 +4,6 @@ seo_title: "O que comprar com a carta de crédito do consórcio [2026]"
 summary: "Veja o que dá para comprar com a carta de crédito do consórcio de imóvel e de veículo, o que costuma ser proibido e como usar a sobra."
 date: 2026-12-09
 hora: "07:30"
-agendada: true
 category: lance
 keyword: "carta de crédito do consórcio"
 cover: "/img/blog/o-que-comprar-com-carta-de-credito-capa.webp"
