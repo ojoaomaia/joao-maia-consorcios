@@ -4,7 +4,6 @@ seo_title: "Consórcio é investimento? Entenda antes de entrar [2026]"
 summary: "Consórcio é investimento? Veja por que ele não rende juros, quando ajuda a investir em imóvel e como comparar com guardar dinheiro."
 date: 2026-12-10
 hora: "07:30"
-agendada: true
 category: comparativo
 keyword: "consórcio é investimento"
 cover: "/img/blog/consorcio-e-investimento-capa.webp"
