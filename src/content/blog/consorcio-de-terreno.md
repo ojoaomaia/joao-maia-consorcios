@@ -4,7 +4,6 @@ seo_title: "Consórcio de terreno: como funciona e cuidados [2026]"
 summary: "Veja como funciona o consórcio de terreno, a parcela aproximada, os documentos do lote, se dá para usar FGTS e como planejar a construção."
 date: 2026-12-14
 hora: "07:30"
-agendada: true
 category: imovel
 keyword: "consórcio de terreno"
 cover: "/img/blog/consorcio-de-terreno-capa.webp"
