@@ -19,7 +19,7 @@ faq:
   - q: "Posso comprar o terreno e construir com a mesma carta?"
     a: "Algumas administradoras permitem usar a carta para comprar o terreno e para a construção, conforme o valor e as regras do grupo. Nesse caso, a liberação da parte da obra costuma ser feita em etapas, com vistoria."
   - q: "Quanto fica a parcela para comprar um lote?"
-    a: "Numa simulação ilustrativa com carta de R$ 150 mil, taxa de administração de 20% e fundo de reserva de 2%, a parcela fica perto de R$ 1.220 em 150 meses. O valor real depende da administradora, do grupo e do reajuste anual."
+    a: "Numa simulação ilustrativa com carta de R$ 150 mil, taxa de administração de 22% e fundo de reserva de 2%, a parcela fica perto de R$ 1.240 em 150 meses. O valor real depende da administradora, do grupo e do reajuste anual."
 ---
 
 **A resposta curta:** o consórcio de terreno usa uma carta de crédito de imóvel para comprar um lote, urbano ou em condomínio, conforme o contrato. Não há juros nem entrada, mas há taxa de administração e reajuste anual. Na compra, a administradora analisa a documentação do terreno, e o FGTS, em geral, não pode ser usado só para o lote.
@@ -42,13 +42,13 @@ Vale destacar: nem todo grupo aceita terreno. Por isso, confirme essa possibilid
 
 ## **Quanto fica a parcela? 💰**
 
-Veja uma simulação com carta de R$ 150 mil, taxa de administração de 20% e fundo de reserva de 2%, valores próximos da média dos grupos de imóveis divulgada pelo [Banco Central](https://aprendervalor.bcb.gov.br/content/estabilidadefinanceira/panoramaconsorcio/panorama_de_consorcios_2024.pdf) para 2024:
+Veja uma simulação com carta de R$ 150 mil, taxa de administração de 22% e fundo de reserva de 2%, um custo total de 24%, próximo dos grupos de imóveis à venda em dezembro de 2026:
 
 | Prazo | Parcela aproximada | Total pago | Custo além da carta |
 |---|---|---|---|
-| 120 meses | R$ 1.525 | R$ 183.000 | R$ 33.000 |
-| 150 meses | R$ 1.220 | R$ 183.000 | R$ 33.000 |
-| 180 meses | cerca de R$ 1.017 | R$ 183.000 | R$ 33.000 |
+| 120 meses | R$ 1.550 | R$ 186.000 | R$ 36.000 |
+| 150 meses | R$ 1.240 | R$ 186.000 | R$ 36.000 |
+| 180 meses | cerca de R$ 1.033 | R$ 186.000 | R$ 36.000 |
 
 *Valores aproximados, que não são condições oficiais de nenhuma administradora. Simulação ilustrativa, sem seguro e sem reajuste anual, calculada em 15/11/2026.*
 
@@ -135,7 +135,7 @@ Além disso, desconfie de quem promete contemplação em data certa. Pela [Lei 1
 ## **Conclusão 📌**
 
 - O consórcio de terreno usa a carta de imóvel para comprar um lote regularizado.
-- A parcela fica perto de R$ 1.220 em 150 meses numa carta de R$ 150 mil, em simulação ilustrativa.
+- A parcela fica perto de R$ 1.240 em 150 meses numa carta de R$ 150 mil, em simulação ilustrativa.
 - A documentação do lote passa pela análise da administradora.
 - O FGTS, em geral, não pode ser usado só para o terreno.
 - Planejar terreno e obra em fases ajuda a manter as contas em dia.

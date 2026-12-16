@@ -11,9 +11,9 @@ cover_alt: "Casal sorrindo em frente a uma casa ampla com jardim, com o título 
 draft: false
 faq:
   - q: "Quanto fica a parcela de um consórcio de 500 mil?"
-    a: "Numa simulação ilustrativa com taxa de administração de 20% e fundo de reserva de 2%, a parcela fica perto de R$ 3.050 em 200 meses e de R$ 5.083 em 120 meses. O valor real depende da administradora, do grupo, do seguro e do reajuste anual."
+    a: "Numa simulação ilustrativa com taxa de administração de 22% e fundo de reserva de 2%, a parcela fica perto de R$ 3.100 em 200 meses e de R$ 5.167 em 120 meses. O valor real depende da administradora, do grupo, do seguro e do reajuste anual."
   - q: "Quanto custa essa carta no total?"
-    a: "No exemplo deste guia, o total pago fica perto de R$ 610 mil: os R$ 500 mil da carta mais R$ 110 mil de taxa de administração e fundo de reserva. Seguro, se houver, e reajuste anual aumentam esse valor ao longo do plano."
+    a: "No exemplo deste guia, o total pago fica perto de R$ 620 mil: os R$ 500 mil da carta mais R$ 120 mil de taxa de administração e fundo de reserva. Seguro, se houver, e reajuste anual aumentam esse valor ao longo do plano."
   - q: "Dá para usar o FGTS nessa carta?"
     a: "No consórcio de imóvel residencial, o FGTS pode entrar no lance, na compra ou na amortização, desde que você e o imóvel cumpram as regras da Caixa. O valor do imóvel também precisa respeitar o limite do Sistema Financeiro da Habitação."
   - q: "Quanto dar de lance numa carta desse valor?"
@@ -22,7 +22,7 @@ faq:
     a: "Muitas cartas de imóvel permitem comprar imóvel comercial, terreno ou fazer construção, conforme o contrato. Nesses casos, porém, o FGTS não pode ser usado. Confirme o que a sua carta aceita antes de escolher o imóvel."
 ---
 
-**A resposta curta:** um consórcio de 500 mil para imóvel tem parcela a partir de cerca de R$ 3.050 em 200 meses, numa simulação ilustrativa. Não há juros, mas há taxa de administração, fundo de reserva e reajuste anual. No total, o exemplo chega perto de R$ 610 mil, e o lance pode antecipar a carta, sem data garantida.
+**A resposta curta:** um consórcio de 500 mil para imóvel tem parcela a partir de cerca de R$ 3.100 em 200 meses, numa simulação ilustrativa. Não há juros, mas há taxa de administração, fundo de reserva e reajuste anual. No total, o exemplo chega perto de R$ 620 mil, e o lance pode antecipar a carta, sem data garantida.
 
 Uma carta desse tamanho costuma servir para uma casa maior, um apartamento em bairro valorizado ou um imóvel para investir.
 
@@ -32,24 +32,24 @@ Neste guia, você vê a parcela por prazo, o custo total, exemplos de lance e o 
 
 ## **Quanto fica a parcela de um consórcio de 500 mil? 💰**
 
-A parcela depende do prazo e das taxas do grupo. Veja uma simulação com taxa de administração de 20% e fundo de reserva de 2%, valores próximos da média dos grupos de imóveis divulgada pelo Banco Central para 2024:
+A parcela depende do prazo e das taxas do grupo. Veja uma simulação com taxa de administração de 22% e fundo de reserva de 2%, um custo total de 24%, próximo dos grupos de imóveis à venda em dezembro de 2026:
 
 | Prazo | Parcela aproximada | Total pago | Custo além da carta |
 |---|---|---|---|
-| 120 meses | cerca de R$ 5.083 | R$ 610.000 | R$ 110.000 |
-| 180 meses | cerca de R$ 3.389 | R$ 610.000 | R$ 110.000 |
-| 200 meses | R$ 3.050 | R$ 610.000 | R$ 110.000 |
-| 220 meses | cerca de R$ 2.773 | R$ 610.000 | R$ 110.000 |
+| 120 meses | cerca de R$ 5.167 | R$ 620.000 | R$ 120.000 |
+| 180 meses | cerca de R$ 3.444 | R$ 620.000 | R$ 120.000 |
+| 200 meses | R$ 3.100 | R$ 620.000 | R$ 120.000 |
+| 220 meses | cerca de R$ 2.818 | R$ 620.000 | R$ 120.000 |
 
 *Valores aproximados, que não são condições oficiais de nenhuma administradora. Simulação ilustrativa, sem seguro e sem reajuste anual, calculada em 13/11/2026. Na vida real, a taxa varia conforme a administradora, o grupo e o prazo.*
 
-Segundo o [Banco Central](https://aprendervalor.bcb.gov.br/content/estabilidadefinanceira/panoramaconsorcio/panorama_de_consorcios_2024.pdf), os grupos de imóveis formados em 2024 tiveram taxa média de administração de 20,8% e prazo médio de 217 meses. Por isso, o exemplo usa números próximos dessa média.
+Segundo o [Banco Central](https://aprendervalor.bcb.gov.br/content/estabilidadefinanceira/panoramaconsorcio/panorama_de_consorcios_2024.pdf), os grupos de imóveis formados em 2024 tiveram taxa média de administração de 20,8% e prazo médio de 217 meses. Em 2026, os grupos de imóveis à venda estão mais caros que essa média, por isso o exemplo usa um custo total um pouco maior.
 
 ---
 
 ## **Quanto custa no total? 🧾**
 
-No exemplo de 200 meses, você paga cerca de R$ 610 mil: os R$ 500 mil da carta mais R$ 110 mil de taxa de administração e fundo de reserva. Em outras palavras, o custo além da carta fica em 22% do crédito.
+No exemplo de 200 meses, você paga cerca de R$ 620 mil: os R$ 500 mil da carta mais R$ 120 mil de taxa de administração e fundo de reserva. Em outras palavras, o custo além da carta fica em 24% do crédito.
 
 Além disso, existem dois pontos que mudam esse total:
 
@@ -82,10 +82,10 @@ Para ver em detalhe como essa modalidade funciona, leia:
 
 ## **Como o lance reduz o prazo ou a parcela? 🧮**
 
-Imagine que você já pagou 12 parcelas de R$ 3.050. Faltam 188 parcelas, o que dá um saldo de cerca de R$ 573.400. Um lance livre de 30% desse saldo seria de cerca de R$ 172 mil. Se você vencer, pode escolher:
+Imagine que você já pagou 12 parcelas de R$ 3.100. Faltam 188 parcelas, o que dá um saldo de cerca de R$ 582.800. Um lance livre de 30% desse saldo seria de cerca de R$ 175 mil. Se você vencer, pode escolher:
 
-- **Reduzir prazo:** a parcela continua em R$ 3.050, e faltam cerca de 132 parcelas.
-- **Reduzir parcela:** o prazo continua em 188 meses, e a parcela cai para cerca de R$ 2.135.
+- **Reduzir prazo:** a parcela continua em R$ 3.100, e faltam cerca de 132 parcelas.
+- **Reduzir parcela:** o prazo continua em 188 meses, e a parcela cai para cerca de R$ 2.170.
 
 Na prática, reduzir o prazo costuma economizar mais no longo prazo. Já reduzir a parcela alivia o orçamento do mês. As regras de abatimento seguem o contrato do grupo.
 
@@ -144,8 +144,8 @@ Além disso, desconfie de quem promete contemplação em data certa. Pela [Lei 1
 
 ## **Conclusão 📌**
 
-- Um consórcio de 500 mil tem parcela a partir de cerca de R$ 3.050 em 200 meses, em simulação ilustrativa.
-- O custo além da carta fica perto de 22% no exemplo, sem contar seguro e reajuste.
+- Um consórcio de 500 mil tem parcela a partir de cerca de R$ 3.100 em 200 meses, em simulação ilustrativa.
+- O custo além da carta fica perto de 24% no exemplo, sem contar seguro e reajuste.
 - O lance embutido ajuda a ofertar valores altos, mas reduz o crédito.
 - O FGTS pode entrar no imóvel residencial, seguindo as regras da Caixa.
 - Antes de assinar, confira a administradora no Banco Central e leia o contrato.

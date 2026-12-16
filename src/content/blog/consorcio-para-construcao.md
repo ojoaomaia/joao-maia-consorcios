@@ -70,13 +70,13 @@ Essa regra protege você e o grupo. Afinal, a casa que está sendo construída s
 
 ## **Quanto fica a parcela? 💰**
 
-Veja uma simulação para uma obra de R$ 300 mil, com taxa de administração de 20% e fundo de reserva de 2%, valores próximos da média dos grupos de imóveis divulgada pelo [Banco Central](https://aprendervalor.bcb.gov.br/content/estabilidadefinanceira/panoramaconsorcio/panorama_de_consorcios_2024.pdf) para 2024:
+Veja uma simulação para uma obra de R$ 300 mil, com taxa de administração de 22% e fundo de reserva de 2%, um custo total de 24%, próximo dos grupos de imóveis à venda em dezembro de 2026:
 
 | Prazo | Parcela aproximada | Total pago | Custo além da carta |
 |---|---|---|---|
-| 150 meses | cerca de R$ 2.440 | R$ 366.000 | R$ 66.000 |
-| 180 meses | cerca de R$ 2.033 | R$ 366.000 | R$ 66.000 |
-| 200 meses | R$ 1.830 | R$ 366.000 | R$ 66.000 |
+| 150 meses | R$ 2.480 | R$ 372.000 | R$ 72.000 |
+| 180 meses | cerca de R$ 2.067 | R$ 372.000 | R$ 72.000 |
+| 200 meses | R$ 1.860 | R$ 372.000 | R$ 72.000 |
 
 *Valores aproximados, que não são condições oficiais de nenhuma administradora. Simulação ilustrativa, sem seguro e sem reajuste anual, calculada em 14/11/2026. Na vida real, a taxa varia conforme a administradora, o grupo e o prazo.*
 

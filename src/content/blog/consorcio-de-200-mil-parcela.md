@@ -10,7 +10,7 @@ cover_alt: "Casal sentado à mesa da sala analisando a planta de uma casa, com o
 draft: false
 faq:
   - q: "Quanto preciso ganhar para ter uma carta de 200 mil?"
-    a: "Uma referência comum de educação financeira, que não é regra oficial, é a parcela não passar de 30% da sua renda líquida. Com parcela de R$ 1.200, isso indica renda a partir de cerca de R$ 4.000. A administradora também faz a própria análise de crédito, principalmente na hora da contemplação."
+    a: "Uma referência comum de educação financeira, que não é regra oficial, é a parcela não passar de 30% da sua renda líquida. Com parcela de R$ 1.240, isso indica renda a partir de cerca de R$ 4.150. A administradora também faz a própria análise de crédito, principalmente na hora da contemplação."
   - q: "Posso ser contemplado no primeiro mês?"
     a: "Sim, é possível ser contemplado já na primeira assembleia, por sorteio ou por lance. No entanto, ninguém pode garantir a data. Por isso, o ideal é planejar como se a carta viesse só no fim do plano."
   - q: "Se eu desistir do consórcio, recebo o dinheiro de volta?"
@@ -21,7 +21,7 @@ faq:
     a: "Sim. A parcela e o valor da carta são reajustados uma vez por ano por um índice previsto em contrato. Isso mantém o poder de compra da carta ao longo dos anos."
 ---
 
-**A resposta curta:** um consórcio de 200 mil em 200 meses tem parcela a partir de cerca de R$ 1.200 por mês, sem juros, mas com taxa de administração e fundo de reserva. No total, você paga perto de R$ 240 mil na simulação deste guia. O lance pode antecipar a carta, mas ninguém pode garantir a data da contemplação.
+**A resposta curta:** um consórcio de 200 mil em 200 meses tem parcela a partir de cerca de R$ 1.240 por mês, sem juros, mas com taxa de administração e fundo de reserva. No total, você paga perto de R$ 248 mil na simulação deste guia. O lance pode antecipar a carta, mas ninguém pode garantir a data da contemplação.
 
 Neste guia, você vê a simulação por prazo, quanto paga no total, como funciona o lance e para quem essa carta faz sentido.
 
@@ -31,20 +31,20 @@ Todos os números abaixo são aproximados e foram calculados em 11/11/2026. Por 
 
 ## **Quanto fica a parcela de um consórcio de 200 mil? 💰**
 
-A parcela de uma carta de R$ 200 mil fica entre cerca de R$ 1.200 e R$ 4.000 por mês, dependendo do prazo escolhido. Quanto maior o prazo, menor a parcela. Na prática, o valor exato muda conforme a administradora, o grupo e a taxa contratada.
+A parcela de uma carta de R$ 200 mil fica entre cerca de R$ 1.240 e R$ 4.130 por mês, dependendo do prazo escolhido. Quanto maior o prazo, menor a parcela. Na prática, o valor exato muda conforme a administradora, o grupo e a taxa contratada.
 
-Veja a simulação com taxa de administração de 18% e fundo de reserva de 2%, somados e divididos pelo número de meses:
+Veja a simulação com taxa de administração de 22% e fundo de reserva de 2%, somados e divididos pelo número de meses:
 
 | Prazo | Parcela aproximada | Total pago | Custo além da carta |
 |---|---|---|---|
-| 60 meses | R$ 4.000 | R$ 240.000 | R$ 40.000 |
-| 100 meses | R$ 2.400 | R$ 240.000 | R$ 40.000 |
-| 150 meses | R$ 1.600 | R$ 240.000 | R$ 40.000 |
-| 200 meses | R$ 1.200 | R$ 240.000 | R$ 40.000 |
+| 60 meses | cerca de R$ 4.133 | R$ 248.000 | R$ 48.000 |
+| 100 meses | R$ 2.480 | R$ 248.000 | R$ 48.000 |
+| 150 meses | cerca de R$ 1.653 | R$ 248.000 | R$ 48.000 |
+| 200 meses | R$ 1.240 | R$ 248.000 | R$ 48.000 |
 
 *Valores aproximados, que não são condições oficiais de nenhuma administradora. Simulação ilustrativa, sem seguro e sem reajuste anual, calculada em 11/11/2026. Para facilitar a comparação, a tabela usa a mesma taxa em todos os prazos. Na vida real, a taxa costuma variar conforme o prazo do grupo.*
 
-A conta é simples. Você pega o valor da carta, soma a taxa de administração e o fundo de reserva e divide pelo prazo. Ou seja: R$ 200.000 mais 20% dá R$ 240.000. Dividido por 200 meses, chega a R$ 1.200.
+A conta é simples. Você pega o valor da carta, soma a taxa de administração e o fundo de reserva e divide pelo prazo. Ou seja: R$ 200.000 mais 24% dá R$ 248.000. Dividido por 200 meses, chega a R$ 1.240.
 
 Quer ver esses números com o seu prazo e o seu orçamento? [Faça o teste de 1 minuto](/#simulador) e receba uma simulação personalizada.
 
@@ -60,11 +60,11 @@ Além disso, algumas administradoras oferecem seguro prestamista, que quita o sa
 
 ## **Quanto custa uma carta de 200 mil no total? 🧾**
 
-No exemplo de 200 meses, você paga cerca de R$ 240 mil no total: os R$ 200 mil da carta mais R$ 40 mil de taxa de administração e fundo de reserva. Em outras palavras, o consórcio não cobra juros, mas tem custos, e eles precisam entrar na sua conta.
+No exemplo de 200 meses, você paga cerca de R$ 248 mil no total: os R$ 200 mil da carta mais R$ 48 mil de taxa de administração e fundo de reserva. Em outras palavras, o consórcio não cobra juros, mas tem custos, e eles precisam entrar na sua conta.
 
 Veja o que forma esse valor:
 
-- **Administração:** é a remuneração da administradora, diluída nas parcelas. No exemplo, 18% no total, o que equivale a cerca de 0,09% ao mês.
+- **Administração:** é a remuneração da administradora, diluída nas parcelas. No exemplo, 22% no total, o que equivale a cerca de 0,11% ao mês.
 - **Reserva:** o fundo de reserva protege o grupo contra atrasos de outros participantes. No exemplo, 2%. Dependendo do contrato, o saldo que sobrar pode ser devolvido no fim do grupo.
 - **Seguro:** quando existe, muda de acordo com a administradora e a sua idade.
 - **Reajuste:** não é juro, mas aumenta o valor das parcelas ao longo do plano.
@@ -87,10 +87,10 @@ Vale destacar: o lance só é cobrado de quem é contemplado. Ou seja, se você 
 
 ## **Como o lance reduz o prazo ou a parcela? 🧮**
 
-Imagine que você já pagou 12 parcelas de R$ 1.200. Faltam 188 parcelas, o que dá um saldo de cerca de R$ 225.600. Um lance livre de 30% desse saldo seria de cerca de R$ 67.680. Se você vencer, pode escolher entre dois caminhos:
+Imagine que você já pagou 12 parcelas de R$ 1.240. Faltam 188 parcelas, o que dá um saldo de cerca de R$ 233.120. Um lance livre de 30% desse saldo seria de cerca de R$ 69.940. Se você vencer, pode escolher entre dois caminhos:
 
-- **Reduzir prazo:** a parcela continua em R$ 1.200, e faltam cerca de 132 parcelas, em vez de 188.
-- **Reduzir parcela:** o prazo continua em 188 meses, e a parcela cai para cerca de R$ 840.
+- **Reduzir prazo:** a parcela continua em R$ 1.240, e faltam cerca de 132 parcelas, em vez de 188.
+- **Reduzir parcela:** o prazo continua em 188 meses, e a parcela cai para cerca de R$ 870.
 
 *Valores aproximados, que não são condições oficiais de nenhuma administradora. Cálculo ilustrativo, sem reajuste e sem seguro. As regras de abatimento variam conforme o contrato.*
 
@@ -114,7 +114,7 @@ Para comparar, os juros do financiamento imobiliário mudam de banco para banco.
 
 | Cenário (valor de R$ 200 mil) | Parcela aproximada | Total pago | Custo além do valor |
 |---|---|---|---|
-| Consórcio, 200 meses | R$ 1.200 | R$ 240.000 | R$ 40.000 |
+| Consórcio, 200 meses | R$ 1.240 | R$ 248.000 | R$ 48.000 |
 | Financiamento Price, 200 meses | cerca de R$ 2.180 | cerca de R$ 435 mil | cerca de R$ 235 mil |
 | Financiamento Price, 360 meses | cerca de R$ 1.890 | cerca de R$ 682 mil | cerca de R$ 482 mil |
 
@@ -173,7 +173,7 @@ Por fim, o consórcio é regulado pela [Lei 11.795/2008](https://www.planalto.go
 
 ## **Conclusão 📌**
 
-- Um consórcio de 200 mil tem parcela a partir de cerca de R$ 1.200 em 200 meses, em simulação ilustrativa.
+- Um consórcio de 200 mil tem parcela a partir de cerca de R$ 1.240 em 200 meses, em simulação ilustrativa.
 - O custo total inclui taxa de administração, fundo de reserva, seguro (se houver) e reajuste anual.
 - O lance aumenta a chance de contemplação, mas não garante data.
 - Em custo, sai bem mais barato que o financiamento. Em troca, exige paciência.

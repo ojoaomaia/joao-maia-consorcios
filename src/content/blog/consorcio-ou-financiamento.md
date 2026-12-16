@@ -42,13 +42,13 @@ Em outras palavras, no financiamento você paga mais para ter o bem agora. No co
 
 Imagine a compra de um imóvel de R$ 300 mil. Veja como ficam os dois caminhos em uma simulação ilustrativa.
 
-**Consórcio:** carta de R$ 300 mil em 200 meses, com taxa de administração de 20% e fundo de reserva de 2%. A parcela aproximada fica em R$ 1.830 e o total pago chega a cerca de R$ 366 mil.
+**Consórcio:** carta de R$ 300 mil em 200 meses, com taxa de administração de 22% e fundo de reserva de 2%. A parcela aproximada fica em R$ 1.860 e o total pago chega a cerca de R$ 372 mil.
 
 **Financiamento:** entrada de R$ 60 mil (20%) e R$ 240 mil financiados em 360 meses, pela tabela Price, a 11,5% ao ano. A prestação fica em cerca de R$ 2.270 e o total pago, somando a entrada, chega a cerca de R$ 879 mil.
 
 | Cenário (imóvel de R$ 300 mil) | Entrada | Parcela aproximada | Total pago |
 |---|---|---|---|
-| Consórcio, 200 meses | Não precisa | R$ 1.830 | R$ 366.000 |
+| Consórcio, 200 meses | Não precisa | R$ 1.860 | R$ 372.000 |
 | Financiamento, 360 meses | R$ 60.000 | cerca de R$ 2.270 | cerca de R$ 879 mil |
 
 *Valores aproximados, que não são condições oficiais de nenhuma administradora. Simulação ilustrativa feita em 11/11/2026. O consórcio está sem seguro e sem reajuste anual. O financiamento real tem TR, seguros obrigatórios e tarifas, então consulte sempre o Custo Efetivo Total (CET) do banco.*

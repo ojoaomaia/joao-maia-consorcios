@@ -101,12 +101,12 @@ Assim, você combina o melhor dos dois: o rendimento da reserva e a compra sem j
 
 ## **Quanto custa o consórcio nesse cenário? 🧮**
 
-Para comparar com um investimento, olhe o custo total. Veja um exemplo com carta de R$ 200 mil, taxa de administração de 20% e fundo de reserva de 2%:
+Para comparar com um investimento, olhe o custo total. Veja um exemplo com carta de R$ 200 mil, taxa de administração de 22% e fundo de reserva de 2%:
 
 | Prazo | Parcela aproximada | Custo além da carta |
 |---|---|---|
-| 150 meses | cerca de R$ 1.627 | R$ 44.000 |
-| 200 meses | R$ 1.220 | R$ 44.000 |
+| 150 meses | cerca de R$ 1.653 | R$ 48.000 |
+| 200 meses | R$ 1.240 | R$ 48.000 |
 
 *Valores aproximados, que não são condições oficiais de nenhuma administradora. Simulação ilustrativa, sem seguro e sem reajuste anual, calculada em 15/11/2026.*
 
