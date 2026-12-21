@@ -29,8 +29,14 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r || document).query
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
 var form = $('#tq'), body = $('#tq-body'); if (!form || !body) return;
 
-var origem = 'sem-origem';
-try { origem = (new URLSearchParams(location.search).get('origem') || 'sem-origem').replace(/[^\w-]/g, '').slice(0, 30) || 'sem-origem'; } catch (e) {}
+var origem = 'sem-origem', ref = '';
+try {
+  var qs = new URLSearchParams(location.search);
+  origem = (qs.get('origem') || 'sem-origem').replace(/[^\w-]/g, '').slice(0, 30) || 'sem-origem';
+  /* indicação: link /suco/?origem=indicacao&ref=SUCO-1234 enviado por quem já pegou o suco */
+  ref = (qs.get('ref') || '').toUpperCase(); if (!/^SUCO-\d{4}$/.test(ref)) ref = '';
+} catch (e) {}
+if (ref) { origem = 'indicacao'; var aviso = document.getElementById('sc-indicado'); if (aviso) aviso.hidden = false; }
 
 /* Google Analytics só para quem já aceitou os cookies no site (LGPD) */
 window.dataLayer = window.dataLayer || [];
@@ -48,14 +54,21 @@ function novoCodigo(){ var n = new Uint32Array(1); (window.crypto || window.msCr
 function limpo(v){ v = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 60); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }
 function rotulo(k){ var o = OBJ.filter(function(x){ return x[0] === k; })[0]; return o ? o[1] : ''; }
 
-var S = { step: 0, obj: '', valor: '', nome: '', codigo: '' };
-try { var salvo = JSON.parse(localStorage.getItem(KEY) || 'null'); if (salvo && salvo.codigo) { S.codigo = salvo.codigo; if (salvo.enviado && VALORES[salvo.obj]) { S.obj = salvo.obj; S.valor = salvo.valor; S.nome = salvo.nome; S.step = 3; } } } catch (e) {}
-function guardar(enviado){ try { localStorage.setItem(KEY, JSON.stringify({ codigo: S.codigo, obj: S.obj, valor: S.valor, nome: S.nome, enviado: !!enviado })); } catch (e) {} }
+var S = { step: 0, obj: '', valor: '', nome: '', wa: '', codigo: '' };
+try { var salvo = JSON.parse(localStorage.getItem(KEY) || 'null'); if (salvo && salvo.codigo) { S.codigo = salvo.codigo; if (salvo.enviado && VALORES[salvo.obj]) { S.obj = salvo.obj; S.valor = salvo.valor; S.nome = salvo.nome; S.wa = salvo.wa || ''; S.step = 3; } } } catch (e) {}
+function guardar(enviado){ try { localStorage.setItem(KEY, JSON.stringify({ codigo: S.codigo, obj: S.obj, valor: S.valor, nome: S.nome, wa: S.wa, enviado: !!enviado })); } catch (e) {} }
 
 function waLink(){
   var msg = 'Oi João! Aqui é ' + S.nome.replace(/^'/, '') + '. Provei o Suco Tio João e quero meu suco de 300 ml!\n\n' +
-    'Código do suco: ' + S.codigo + '\nQuero conquistar: ' + rotulo(S.obj) + '\nValor aproximado: ' + S.valor + '\n\nPode me mandar a simulação?';
+    'Código do suco: ' + S.codigo + (ref && ref !== S.codigo ? '\nIndicado por: ' + ref : '') + '\nQuero conquistar: ' + rotulo(S.obj) + '\nValor aproximado: ' + S.valor + '\n\nPode me mandar a simulação?';
   return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+}
+function digitos(v){ var d = String(v || '').replace(/\D/g, ''); if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2); return d.slice(0, 11); }
+function fmtTel(d){ return d.length > 6 ? '(' + d.slice(0,2) + ') ' + d.slice(2, d.length === 11 ? 7 : 6) + '-' + d.slice(d.length === 11 ? 7 : 6) : d.length > 2 ? '(' + d.slice(0,2) + ') ' + d.slice(2) : d; }
+function linkIndicar(){
+  var url = location.origin + location.pathname + '?origem=indicacao&ref=' + encodeURIComponent(S.codigo);
+  if (!/^https?:/.test(url)) url = 'https://joaomaiaconsorcios.netlify.app/suco/?origem=indicacao&ref=' + encodeURIComponent(S.codigo);
+  return 'https://wa.me/?text=' + encodeURIComponent('Peguei um Suco Tio João de graça! É só fazer uma simulação rápida pelo link e mandar no WhatsApp do João. Corre que são só 60 sucos: ' + url);
 }
 function opcoes(lista, atual){
   return '<div class="tq-opts" role="group">' + lista.map(function(o){
@@ -75,6 +88,7 @@ function render(foco){
     h = '<span class="mono tq-n">Pergunta 3 de 3</span><h3 class="tq-q">Para quem eu mando a simulação?</h3>' +
       '<ul class="tq-sum"><li><span>Objetivo</span>' + esc(rotulo(S.obj)) + '</li><li><span>Valor</span>' + esc(S.valor) + '</li></ul>' +
       '<div class="field"><label for="sc-nome">Seu nome</label><input id="sc-nome" autocomplete="given-name" maxlength="60" placeholder="Como posso te chamar?" value="' + esc(S.nome.replace(/^'/, '')) + '"></div>' +
+      '<div class="field"><label for="sc-wa">Seu WhatsApp</label><input id="sc-wa" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(16) 99999-9999" value="' + esc(S.wa) + '"></div>' +
       '<label class="tq-ok"><input type="checkbox" id="sc-ok"> <span>Concordo em enviar estas respostas pelo WhatsApp, conforme a <a href="/privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>' +
       '<p class="tq-ok-err" id="sc-err" role="alert" hidden></p>' +
       '<a class="btn btn-orange" id="sc-enviar" data-cta="suco-enviar" href="#" target="_blank" rel="noopener">Liberar meu suco no WhatsApp</a>' +
@@ -85,6 +99,8 @@ function render(foco){
       '<li><span>Você recebe a <b>minha resposta</b> confirmando o brinde.</span></li>' +
       '<li><span><b>Mostre a conversa na banca</b> do Suco Tio João e retire seu suco de 300 ml.</span></li></ol>' +
       '<a class="btn btn-orange" data-cta="suco-reabrir" href="' + esc(waLink()) + '" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>' +
+      '<div class="sc-ind"><b>Ganhe mais um suco</b><p>Mande o link para um amigo. Quando ele enviar a mensagem dele, você retira mais um suco de 300 ml na banca.</p>' +
+      '<a class="btn btn-line" data-cta="suco-indicar" href="' + esc(linkIndicar()) + '" target="_blank" rel="noopener">Indicar um amigo</a><p class="micro">1 suco extra por pessoa, enquanto durar o estoque.</p></div>' +
       '<p class="micro sc-c">Pela mesma conversa eu te mando a sua simulação, sem compromisso.</p><button type="button" class="tq-back" data-back>← Corrigir minhas respostas</button>';
   }
   body.innerHTML = '<div class="tq-anim">' + h + '</div>';
@@ -94,7 +110,8 @@ function render(foco){
 function erro(msg, campo){ var p = $('#sc-err'); p.textContent = msg; p.hidden = false; if (campo) campo.focus(); }
 
 function ligarEnvio(){
-  var nome = $('#sc-nome'), ok = $('#sc-ok'), b = $('#sc-enviar');
+  var nome = $('#sc-nome'), tel = $('#sc-wa'), ok = $('#sc-ok'), b = $('#sc-enviar');
+  tel.addEventListener('input', function(){ tel.value = fmtTel(digitos(tel.value)); $('#sc-err').hidden = true; });
   nome.addEventListener('input', function(){ $('#sc-err').hidden = true; });
   ok.addEventListener('change', function(){ $('#sc-err').hidden = true; });
   nome.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); b.click(); } });
@@ -102,11 +119,13 @@ function ligarEnvio(){
   b.addEventListener('click', function(e){
     var n = limpo(nome.value);
     if (n.length < 2) { e.preventDefault(); return erro('Escreva o seu nome.', nome); }
+    var d = digitos(tel.value);
+    if (d.length < 10) { e.preventDefault(); return erro('Confira o seu WhatsApp, com DDD.', tel); }
     if (!ok.checked) { e.preventDefault(); return erro('Marque a caixa acima para continuar.', ok); }
-    S.nome = n; if (!S.codigo) S.codigo = novoCodigo();   /* mesmo celular, mesmo código: 1 suco por pessoa */
+    S.nome = n; S.wa = fmtTel(d); if (!S.codigo) S.codigo = novoCodigo();   /* mesmo celular, mesmo código: 1 suco por pessoa */
     b.href = waLink(); guardar(true);
     if (ENVIAR_NETLIFY) {
-      var corpo = new URLSearchParams({ 'form-name': 'suco', origem: origem, codigo: S.codigo, objetivo: rotulo(S.obj), valor: S.valor, nome: n, consentimento: 'sim', empresa: form.empresa.value }).toString();
+      var corpo = new URLSearchParams({ 'form-name': 'suco', origem: origem, codigo: S.codigo, objetivo: rotulo(S.obj), valor: S.valor, nome: n, whatsapp: S.wa, indicado_por: ref && ref !== S.codigo ? ref : '', consentimento: 'sim', empresa: form.empresa.value }).toString();
       var foi = false;
       try { foi = navigator.sendBeacon && navigator.sendBeacon('/', new Blob([corpo], { type: 'application/x-www-form-urlencoded' })); } catch (x) {}
       if (!foi) { try { fetch('/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: corpo }); } catch (x) {} }

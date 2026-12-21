@@ -25,3 +25,10 @@
 .sc-lista b{color:#fff}
 @media (max-width:860px){.sc-hero{padding-block:40px 28px}}
 .suco footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+.sc-indicado{align-self:flex-start;font:600 14px var(--f-body);color:#fff;background:rgba(227,38,47,.18);border:1px solid rgba(227,38,47,.5);border-radius:999px;padding:7px 13px}
+.sc-indicado[hidden]{display:none}
+.sc-ind{border:1px dashed var(--night-500);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.sc-ind b{font:700 18px var(--f-display);color:#fff}
+.sc-ind p{color:#D6D7DA;font-size:15px}
+.sc-ind .micro{color:var(--mist);font-size:13px;text-align:center}
+.sc-ind .btn{width:100%;color:#fff}
