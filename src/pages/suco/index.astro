@@ -1,9 +1,10 @@
 ---
 /* Página só para quem escaneia o QR da tampa do Suco Tio João (Natal na Verol).
-   Mesmo visual do site, sem menu e fora do Google.
+   Mesmo visual da página inicial (topo, faixa, teste em etapas), sem menu e fora do Google.
    Regra do brinde: o suco só é liberado para quem ENVIA a mensagem no WhatsApp do João.
    O código do suco vai dentro da mensagem e a resposta automática do WhatsApp Business confirma o envio.
-   Cada clique também é contado no painel da Netlify, em Forms > "suco".
+   Faixas de crédito = cartas reais da Ademicon (simulador AVA PRO, 16/12/2026), ver public/assets/suco.js.
+   Cada envio também é contado no painel da Netlify, em Forms > "suco".
    Link para o QR: /suco/?origem=tampa */
 import { asset } from '../../lib/versao';
 const CSP = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'";
@@ -27,78 +28,51 @@ const CSP = "default-src 'self'; script-src 'self' https://www.googletagmanager.
 <link rel="stylesheet" href={asset("suco.css")}>
 </head>
 <body class="suco">
+<div class="strip"><div class="wrap"><span><b>Consultor Ademicon</b> · Ribeirão Preto</span><span>Administradora autorizada pelo <b>Banco Central</b></span></div></div>
 <header class="top">
   <div class="wrap">
     <a class="sig" href="/" aria-label="João Maia Consórcios"><b>João Maia</b><span>Consórcios</span></a>
-    <span class="sc-tag mono">Suco Tio João</span>
+    <span class="sc-tag">Brinde Suco Tio João</span>
   </div>
 </header>
 
-<main class="darker sc">
-  <div class="wrap">
-    <!-- passo 1: dados rápidos e envio pelo WhatsApp -->
-    <div id="passo-1" class="sc-passo">
-      <span class="kicker">Brinde Suco Tio João</span>
-      <h1>Valeu por provar o Suco Tio João! <em>Ganhe um suco de 300 ml.</em></h1>
-      <p class="lead">Faça uma simulação rápida e mande no meu WhatsApp. Seu suco é liberado na hora.</p>
-
-      <form class="tq-card sc-card" id="f-suco" name="suco" method="POST" action="/suco/obrigado/" data-netlify="true" netlify-honeypot="empresa" novalidate>
-        <input type="hidden" name="form-name" value="suco">
-        <input type="hidden" name="origem" id="f-origem" value="tampa">
-        <input type="hidden" name="codigo" id="f-codigo" value="">
-        <p class="sc-hp" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
-
-        <fieldset class="sc-f">
-          <legend class="mono">1. O que você quer conquistar?</legend>
-          <div class="sc-opts">
-            <label><input type="radio" name="objetivo" value="Carro"><span>Carro</span></label>
-            <label><input type="radio" name="objetivo" value="Imóvel"><span>Imóvel</span></label>
-            <label><input type="radio" name="objetivo" value="Moto"><span>Moto</span></label>
-            <label><input type="radio" name="objetivo" value="Outro"><span>Outro</span></label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label for="f-valor">2. Valor aproximado</label>
-          <select id="f-valor" name="valor">
-            <option value="">Escolha uma faixa</option>
-            <option>Até R$ 50 mil</option>
-            <option>R$ 50 mil a R$ 100 mil</option>
-            <option>R$ 100 mil a R$ 300 mil</option>
-            <option>R$ 300 mil a R$ 600 mil</option>
-            <option>Acima de R$ 600 mil</option>
-            <option>Ainda não sei</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-nome">3. Seu nome</label>
-          <input id="f-nome" name="nome" autocomplete="given-name" maxlength="60" placeholder="Como posso te chamar?">
-        </div>
-        <label class="tq-ok"><input type="checkbox" id="f-ok" name="consentimento" value="sim"> <span>Concordo em enviar estas respostas pelo WhatsApp, conforme a <a href="/privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
-        <p class="tq-ok-err" id="f-err" role="alert" hidden></p>
-        <a class="btn btn-orange" id="f-enviar" href="#" target="_blank" rel="noopener" data-cta="suco-enviar">Liberar meu suco no WhatsApp</a>
-        <p class="micro">Simulação de consórcio sem compromisso, feita por mim, João Maia, consultor Ademicon. 1 suco por pessoa, enquanto durar o estoque.</p>
-      </form>
-    </div>
-
-    <!-- passo 2: como retirar -->
-    <div id="passo-2" class="sc-passo" hidden>
-      <span class="kicker">Falta só um passo</span>
-      <h1><span id="ok-nome">Pronto</span>, envie a mensagem <em>e pegue seu suco.</em></h1>
-      <div class="tq-card sc-card">
-        <ol class="sc-lista">
-          <li><span><b>Toque em enviar</b> na mensagem que abriu no WhatsApp. Ela já tem o código do seu suco.</span></li>
-          <li><span>Você recebe a <b>minha resposta</b> confirmando o brinde.</span></li>
-          <li><span><b>Mostre a conversa na banca</b> do Suco Tio João e retire seu suco de 300 ml.</span></li>
-        </ol>
-        <a class="btn btn-orange" id="ok-wa" href="#" target="_blank" rel="noopener" data-cta="suco-reabrir">Abrir o WhatsApp de novo</a>
-        <p class="micro">Pela mesma conversa eu te mando a sua simulação, sem compromisso.</p>
-        <button type="button" class="tq-back" id="ok-voltar">← Corrigir minhas respostas</button>
+<main>
+  <section class="hero darker sc-hero">
+    <div class="sc-brilho" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="txt">
+        <p class="q">Valeu por provar o Suco Tio João!</p>
+        <h1>Faça uma simulação rápida e <em>ganhe um suco de 300 ml.</em></h1>
+        <ul class="hero-pts" aria-label="Como funciona">
+          <li>Leva 30 segundos</li><li>Sem compromisso</li><li>Retira na hora</li>
+        </ul>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="dark sc-sec" id="simulador">
+    <div class="wrap">
+      <form class="tq-card" id="tq" name="suco" method="POST" action="/suco/obrigado/" data-netlify="true" netlify-honeypot="empresa" novalidate aria-live="polite">
+        <input type="hidden" name="form-name" value="suco">
+        <input type="hidden" name="origem" value="">
+        <input type="hidden" name="codigo" value="">
+        <input type="hidden" name="objetivo" value="">
+        <input type="hidden" name="valor" value="">
+        <input type="hidden" name="nome" value="">
+        <input type="hidden" name="consentimento" value="">
+        <p class="sc-hp" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
+        <div class="tq-bar"><i id="tq-prog"></i></div>
+        <div id="tq-body"><p class="tq-txt">Carregando a simulação...</p></div>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer class="sc-rodape"><div class="wrap"><p>João Maia · Consultor Ademicon · Unidade Alto da Boa Vista, Ribeirão Preto. Consórcio é regulado pelo Banco Central do Brasil. A contemplação ocorre por sorteio ou lance, sem data garantida.</p></div></footer>
+<footer>
+  <div class="wrap">
+    <p class="legal">João Maia, consultor Ademicon, unidade Alto da Boa Vista, Ribeirão Preto. Este não é o site oficial da administradora. Consórcio é regulado e fiscalizado pelo Banco Central do Brasil. A contemplação ocorre por sorteio ou lance, sem data garantida. Condições, prazos e valores variam conforme o grupo e são apresentados na simulação. 1 suco por pessoa, enquanto durar o estoque.</p>
+  </div>
+</footer>
 <script src={asset("suco.js")} defer></script>
 </body>
 </html>

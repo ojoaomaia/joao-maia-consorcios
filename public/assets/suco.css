@@ -1,34 +1,27 @@
-/* Página do QR da tampa (Suco Tio João). Usa o site.css e só acrescenta o que é desta página. */
-body.suco{background:var(--night-900);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+/* Página do QR da tampa (Suco Tio João). Usa o site.css (mesmo topo e mesmo teste da página inicial) e só acrescenta o que é desta página. */
 .suco .top{position:static}
 .suco .top .wrap{flex-wrap:nowrap}
-.sc-tag{color:var(--mist);font-size:11px;border:1px solid var(--night-500);border-radius:999px;padding:6px 10px;white-space:nowrap}
-.sc{flex:1;padding-block:28px 40px;color:var(--gray-50)}
-.sc .wrap{max-width:560px}
-.sc-passo{display:flex;flex-direction:column;gap:14px}
-.sc-passo[hidden]{display:none}
-.sc h1{font-size:clamp(30px,8.4vw,44px);line-height:1.04;font-weight:800;color:#fff}
-.sc h1 em{display:block}
-.sc .lead{font-size:16.5px}
-.sc-card{flex:none;overflow:visible;min-height:0;display:flex;flex-direction:column;gap:16px;margin-top:8px}
-.sc-f{border:0;margin:0;padding:0;min-width:0}
-.sc-f legend,.sc .field>label{color:var(--mist);padding:0;margin-bottom:8px}
-.sc .field{gap:8px}
-.sc .field input,.sc .field select{min-height:52px}
-.sc .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mist) 50%),linear-gradient(135deg,var(--mist) 50%,transparent 50%);background-position:calc(100% - 20px) 23px,calc(100% - 14px) 23px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
-.sc .field input:focus,.sc .field select:focus{border-color:var(--orange);outline:none}
-.sc [aria-invalid=true]{border-color:#FF6B71!important}
-.sc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sc-opts label{position:relative;cursor:pointer}
-.sc-opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.sc-opts span{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;border:1px solid var(--night-500);background:var(--night);font:600 16px var(--f-body);color:#F2F2F3;transition:border-color .2s,background .2s}
-.sc-opts input:checked+span{border-color:var(--orange);background:rgba(227,38,47,.16)}
-.sc-opts input:focus-visible+span{outline:2px solid var(--orange-soft);outline-offset:3px}
-.sc-card .btn{width:100%;text-align:center}
-.sc-card .micro{text-align:center}
+.sc-tag{font:600 12px var(--f-body);color:var(--gray-50);background:rgba(243,244,246,.07);border:1px solid rgba(243,244,246,.14);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.sc-hero{min-height:0;padding-block:56px 40px}
+.sc-hero .txt{gap:16px}
+.sc-hero h1{font-size:clamp(36px,6vw,64px)}
+.sc-brilho{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(closest-side at 82% 30%,rgba(255,200,190,.45),rgba(255,30,30,.38) 16%,rgba(255,30,30,.08) 46%,transparent 72%)}
+.sc-hero::before{display:none}
+.sc-sec{padding-block:8px 64px;background:var(--night-900)}
+.sc-sec .wrap{max-width:640px}
+.sc-sec .tq-card{min-height:0}
+.tq-opt .sc-op{display:flex;flex-direction:column;gap:2px;color:#F2F2F3;transform:none!important}
+.tq-opt .sc-op small{font:400 13.5px var(--f-body);color:var(--mist)}
+.tq-opt:hover .sc-op{color:#F2F2F3}
+.tq-sum li{min-width:0}
+.sc-sec .field input{min-height:52px}
+.sc-sec .field input:focus{border-color:var(--orange);outline:none}
+.sc-c{text-align:center}
+.tq-q:focus{outline:none}
 .sc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.sc-lista{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:14px}
-.sc-lista li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:#D6D7DA;font-size:16px;line-height:1.5}
+.sc-lista{margin:4px 0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:14px}
+.sc-lista li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;color:#D6D7DA;font-size:16px;line-height:1.5}
 .sc-lista li::before{content:counter(p,decimal-leading-zero);font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--red-light);border:1px solid var(--night-500);border-radius:8px;height:30px;display:flex;align-items:center;justify-content:center}
 .sc-lista b{color:#fff}
-.sc-rodape{background:var(--night-950);color:var(--mist);font-size:12px;line-height:1.5;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media (max-width:860px){.sc-hero{padding-block:40px 28px}}
+.suco footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
