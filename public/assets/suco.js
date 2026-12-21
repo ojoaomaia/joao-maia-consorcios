@@ -18,7 +18,7 @@ var OBJ = [
 ];
 var VALORES = {
   imovel: { h: 'As cartas de imóvel começam em R$ 100 mil.', o: ['R$ 100 mil a R$ 150 mil', 'R$ 150 mil a R$ 300 mil', 'R$ 300 mil a R$ 600 mil', 'R$ 600 mil a R$ 1,3 milhão'] },
-  carro: { h: 'As cartas de veículo vão de R$ 100 mil a R$ 644 mil.', o: ['R$ 100 mil a R$ 200 mil', 'R$ 200 mil a R$ 400 mil', 'R$ 400 mil a R$ 644 mil'] },
+  carro: { h: 'As cartas de veículo começam em R$ 100 mil. Acima de R$ 644 mil, eu monto somando cartas.', o: ['R$ 100 mil a R$ 200 mil', 'R$ 200 mil a R$ 400 mil', 'R$ 400 mil a R$ 650 mil', 'R$ 650 mil a R$ 1 milhão'] },
   moto: { h: 'As cartas de moto começam em R$ 15,6 mil.', o: ['R$ 15,6 mil a R$ 30 mil', 'R$ 30 mil a R$ 60 mil', 'Acima de R$ 60 mil'] },
   servicos: { h: 'As cartas de serviços vão de R$ 15 mil a R$ 33,4 mil.', o: ['R$ 15 mil a R$ 25 mil', 'R$ 25 mil a R$ 33,4 mil'] }
 };
