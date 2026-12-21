@@ -1,7 +1,10 @@
 ---
 /* Página só para quem escaneia o QR da tampa do Suco Tio João (Natal na Verol).
-   Leve, sem menu e fora do Google. Os cadastros caem no painel da Netlify, em Forms > "suco".
-   Link para o QR: /suco/?origem=tampa  (o "origem" aparece em cada cadastro). */
+   Mesmo visual do site, sem menu e fora do Google.
+   Regra do brinde: o suco só é liberado para quem ENVIA a mensagem no WhatsApp do João.
+   O código do suco vai dentro da mensagem e a resposta automática do WhatsApp Business confirma o envio.
+   Cada clique também é contado no painel da Netlify, em Forms > "suco".
+   Link para o QR: /suco/?origem=tampa */
 import { asset } from '../../lib/versao';
 const CSP = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'";
 ---
@@ -13,89 +16,89 @@ const CSP = "default-src 'self'; script-src 'self' https://www.googletagmanager.
 <meta http-equiv="Content-Security-Policy" content={CSP}>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<title>Ganhe um Suco Tio João | João Maia</title>
+<title>Ganhe um Suco Tio João | João Maia Consórcios</title>
 <meta name="description" content="Valeu por provar o Suco Tio João! Faça uma simulação rápida e ganhe um suco de 300 ml.">
-<meta name="theme-color" content="#F28C1B">
+<meta name="theme-color" content="#111113">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href={asset("site.css")}>
 <link rel="stylesheet" href={asset("suco.css")}>
 </head>
-<body>
-<main class="sc">
-  <header class="sc-top">
-    <svg class="sc-fruta" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F7A21B"/><circle cx="32" cy="32" r="25" fill="#FFD27A"/><g fill="#F7A21B"><path d="M32 32 32 9a23 23 0 0 1 11 3z"/><path d="M32 32l16.3-16.3a23 23 0 0 1 6 9.8z"/><path d="M32 32h23a23 23 0 0 1-3 11z"/><path d="M32 32l16.3 16.3a23 23 0 0 1-9.8 6z"/><path d="M32 32v23a23 23 0 0 1-11-3z"/><path d="M32 32 15.7 48.3a23 23 0 0 1-6-9.8z"/><path d="M32 32H9a23 23 0 0 1 3-11z"/><path d="M32 32 15.7 15.7a23 23 0 0 1 9.8-6z"/></g><circle cx="32" cy="32" r="3" fill="#FFE7B0"/></svg>
-    <span class="sc-marca">Suco Tio João <i>×</i> João Maia</span>
-  </header>
+<body class="suco">
+<header class="top">
+  <div class="wrap">
+    <a class="sig" href="/" aria-label="João Maia Consórcios"><b>João Maia</b><span>Consórcios</span></a>
+    <span class="sc-tag mono">Suco Tio João</span>
+  </div>
+</header>
 
-  <section id="passo-form">
-    <h1>Valeu por provar o <span>Suco Tio João!</span></h1>
-    <p class="sc-lead">Faça uma simulação rápida e <b>ganhe um suco de 300 ml.</b></p>
-    <ul class="sc-chips" aria-label="Como funciona">
-      <li>30 segundos</li><li>Sem compromisso</li><li>Retira na hora</li>
-    </ul>
+<main class="darker sc">
+  <div class="wrap">
+    <!-- passo 1: dados rápidos e envio pelo WhatsApp -->
+    <div id="passo-1" class="sc-passo">
+      <span class="kicker">Brinde Suco Tio João</span>
+      <h1>Valeu por provar o Suco Tio João! <em>Ganhe um suco de 300 ml.</em></h1>
+      <p class="lead">Faça uma simulação rápida e mande no meu WhatsApp. Seu suco é liberado na hora.</p>
 
-    <form id="f-suco" name="suco" method="POST" action="/suco/obrigado/" data-netlify="true" netlify-honeypot="empresa" novalidate>
-      <input type="hidden" name="form-name" value="suco">
-      <input type="hidden" name="origem" id="f-origem" value="tampa">
-      <input type="hidden" name="cupom" id="f-cupom" value="">
-      <p class="sc-hp" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
+      <form class="tq-card sc-card" id="f-suco" name="suco" method="POST" action="/suco/obrigado/" data-netlify="true" netlify-honeypot="empresa" novalidate>
+        <input type="hidden" name="form-name" value="suco">
+        <input type="hidden" name="origem" id="f-origem" value="tampa">
+        <input type="hidden" name="codigo" id="f-codigo" value="">
+        <p class="sc-hp" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
 
-      <div class="sc-f">
-        <label for="f-nome">Seu nome</label>
-        <input id="f-nome" name="nome" autocomplete="given-name" maxlength="60" required placeholder="Como posso te chamar?">
-      </div>
-      <div class="sc-f">
-        <label for="f-wa">WhatsApp</label>
-        <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required placeholder="(16) 99999-9999">
-      </div>
-      <fieldset class="sc-f">
-        <legend>O que você quer conquistar?</legend>
-        <div class="sc-opts">
-          <label><input type="radio" name="objetivo" value="Carro" required><span>🚗 Carro</span></label>
-          <label><input type="radio" name="objetivo" value="Imóvel"><span>🏠 Imóvel</span></label>
-          <label><input type="radio" name="objetivo" value="Moto"><span>🏍️ Moto</span></label>
-          <label><input type="radio" name="objetivo" value="Outro"><span>✨ Outro</span></label>
+        <fieldset class="sc-f">
+          <legend class="mono">1. O que você quer conquistar?</legend>
+          <div class="sc-opts">
+            <label><input type="radio" name="objetivo" value="Carro"><span>Carro</span></label>
+            <label><input type="radio" name="objetivo" value="Imóvel"><span>Imóvel</span></label>
+            <label><input type="radio" name="objetivo" value="Moto"><span>Moto</span></label>
+            <label><input type="radio" name="objetivo" value="Outro"><span>Outro</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-valor">2. Valor aproximado</label>
+          <select id="f-valor" name="valor">
+            <option value="">Escolha uma faixa</option>
+            <option>Até R$ 50 mil</option>
+            <option>R$ 50 mil a R$ 100 mil</option>
+            <option>R$ 100 mil a R$ 300 mil</option>
+            <option>R$ 300 mil a R$ 600 mil</option>
+            <option>Acima de R$ 600 mil</option>
+            <option>Ainda não sei</option>
+          </select>
         </div>
-      </fieldset>
-      <div class="sc-f">
-        <label for="f-valor">Valor aproximado</label>
-        <select id="f-valor" name="valor" required>
-          <option value="">Escolha uma faixa</option>
-          <option>Até R$ 50 mil</option>
-          <option>R$ 50 mil a R$ 100 mil</option>
-          <option>R$ 100 mil a R$ 300 mil</option>
-          <option>R$ 300 mil a R$ 600 mil</option>
-          <option>Acima de R$ 600 mil</option>
-          <option>Ainda não sei</option>
-        </select>
-      </div>
-      <label class="sc-ok"><input type="checkbox" id="f-ok" name="consentimento" value="sim" required> <span>Aceito receber a simulação no WhatsApp, conforme a <a href="/privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
-      <p class="sc-err" id="f-err" role="alert" hidden></p>
-      <button class="sc-btn" type="submit" id="f-enviar">Quero meu suco grátis</button>
-      <p class="sc-micro">Simulação de consórcio feita pelo João Maia, consultor Ademicon. 1 suco por pessoa, enquanto durar o estoque.</p>
-    </form>
-  </section>
-
-  <section id="passo-ok" hidden>
-    <h1>Pronto, <span id="ok-nome">tudo certo</span>! 🍊</h1>
-    <p class="sc-lead">Seu suco de 300 ml está garantido.</p>
-    <div class="sc-cupom" aria-live="polite">
-      <span class="sc-cupom-t">Mostre esta tela na banca</span>
-      <b id="ok-cupom">SUCO-0000</b>
-      <span class="sc-cupom-s">Suco Tio João · Verol</span>
+        <div class="field">
+          <label for="f-nome">3. Seu nome</label>
+          <input id="f-nome" name="nome" autocomplete="given-name" maxlength="60" placeholder="Como posso te chamar?">
+        </div>
+        <label class="tq-ok"><input type="checkbox" id="f-ok" name="consentimento" value="sim"> <span>Concordo em enviar estas respostas pelo WhatsApp, conforme a <a href="/privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+        <p class="tq-ok-err" id="f-err" role="alert" hidden></p>
+        <a class="btn btn-orange" id="f-enviar" href="#" target="_blank" rel="noopener" data-cta="suco-enviar">Liberar meu suco no WhatsApp</a>
+        <p class="micro">Simulação de consórcio sem compromisso, feita por mim, João Maia, consultor Ademicon. 1 suco por pessoa, enquanto durar o estoque.</p>
+      </form>
     </div>
-    <ol class="sc-passos">
-      <li>Vá até a banca do <b>Suco Tio João</b> e mostre esta tela.</li>
-      <li>Retire seu <b>suco de 300 ml</b> de brinde.</li>
-      <li>Eu te chamo no <b>WhatsApp</b> com a sua simulação.</li>
-    </ol>
-    <p class="sc-aviso" id="ok-falha" hidden>Não consegui registrar seu cadastro agora. Toque no botão abaixo para me mandar pelo WhatsApp e garantir sua simulação.</p>
-    <a class="sc-btn sc-wa" id="ok-wa" href="#" target="_blank" rel="noopener">Quer adiantar? Me chama no WhatsApp</a>
-    <p class="sc-micro">João Maia · Consultor Ademicon · Ribeirão Preto</p>
-  </section>
+
+    <!-- passo 2: como retirar -->
+    <div id="passo-2" class="sc-passo" hidden>
+      <span class="kicker">Falta só um passo</span>
+      <h1><span id="ok-nome">Pronto</span>, envie a mensagem <em>e pegue seu suco.</em></h1>
+      <div class="tq-card sc-card">
+        <ol class="sc-lista">
+          <li><span><b>Toque em enviar</b> na mensagem que abriu no WhatsApp. Ela já tem o código do seu suco.</span></li>
+          <li><span>Você recebe a <b>minha resposta</b> confirmando o brinde.</span></li>
+          <li><span><b>Mostre a conversa na banca</b> do Suco Tio João e retire seu suco de 300 ml.</span></li>
+        </ol>
+        <a class="btn btn-orange" id="ok-wa" href="#" target="_blank" rel="noopener" data-cta="suco-reabrir">Abrir o WhatsApp de novo</a>
+        <p class="micro">Pela mesma conversa eu te mando a sua simulação, sem compromisso.</p>
+        <button type="button" class="tq-back" id="ok-voltar">← Corrigir minhas respostas</button>
+      </div>
+    </div>
+  </div>
 </main>
+
+<footer class="sc-rodape"><div class="wrap"><p>João Maia · Consultor Ademicon · Unidade Alto da Boa Vista, Ribeirão Preto. Consórcio é regulado pelo Banco Central do Brasil. A contemplação ocorre por sorteio ou lance, sem data garantida.</p></div></footer>
 <script src={asset("suco.js")} defer></script>
 </body>
 </html>
