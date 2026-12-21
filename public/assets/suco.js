@@ -29,14 +29,8 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r || document).query
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
 var form = $('#tq'), body = $('#tq-body'); if (!form || !body) return;
 
-var origem = 'sem-origem', ref = '';
-try {
-  var qs = new URLSearchParams(location.search);
-  origem = (qs.get('origem') || 'sem-origem').replace(/[^\w-]/g, '').slice(0, 30) || 'sem-origem';
-  /* indicação: link /suco/?origem=indicacao&ref=SUCO-1234 enviado por quem já pegou o suco */
-  ref = (qs.get('ref') || '').toUpperCase(); if (!/^SUCO-\d{4}$/.test(ref)) ref = '';
-} catch (e) {}
-if (ref) { origem = 'indicacao'; var aviso = document.getElementById('sc-indicado'); if (aviso) aviso.hidden = false; }
+var origem = 'sem-origem';
+try { origem = (new URLSearchParams(location.search).get('origem') || 'sem-origem').replace(/[^\w-]/g, '').slice(0, 30) || 'sem-origem'; } catch (e) {}
 
 /* Google Analytics só para quem já aceitou os cookies no site (LGPD) */
 window.dataLayer = window.dataLayer || [];
@@ -60,16 +54,11 @@ function guardar(enviado){ try { localStorage.setItem(KEY, JSON.stringify({ codi
 
 function waLink(){
   var msg = 'Oi João! Aqui é ' + S.nome.replace(/^'/, '') + '. Provei o Suco Tio João e quero meu suco de 300 ml!\n\n' +
-    'Código do suco: ' + S.codigo + (ref && ref !== S.codigo ? '\nIndicado por: ' + ref : '') + '\nQuero conquistar: ' + rotulo(S.obj) + '\nValor aproximado: ' + S.valor + '\n\nPode me mandar a simulação?';
+    'Código do suco: ' + S.codigo + '\nQuero conquistar: ' + rotulo(S.obj) + '\nValor aproximado: ' + S.valor + '\n\nPode me mandar a simulação?';
   return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
 }
 function digitos(v){ var d = String(v || '').replace(/\D/g, ''); if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2); return d.slice(0, 11); }
 function fmtTel(d){ return d.length > 6 ? '(' + d.slice(0,2) + ') ' + d.slice(2, d.length === 11 ? 7 : 6) + '-' + d.slice(d.length === 11 ? 7 : 6) : d.length > 2 ? '(' + d.slice(0,2) + ') ' + d.slice(2) : d; }
-function linkIndicar(){
-  var url = location.origin + location.pathname + '?origem=indicacao&ref=' + encodeURIComponent(S.codigo);
-  if (!/^https?:/.test(url)) url = 'https://joaomaiaconsorcios.netlify.app/suco/?origem=indicacao&ref=' + encodeURIComponent(S.codigo);
-  return 'https://wa.me/?text=' + encodeURIComponent('Peguei um Suco Tio João de graça! É só fazer uma simulação rápida pelo link, mandar no WhatsApp do João e me encontrar na banca hoje pra pegarmos juntos. São só 60 sucos: ' + url);
-}
 function opcoes(lista, atual){
   return '<div class="tq-opts" role="group">' + lista.map(function(o){
     return '<button type="button" class="tq-opt" data-v="' + esc(o[0]) + '" aria-pressed="' + (atual === o[0]) + '"><span class="sc-op">' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span><span aria-hidden="true">→</span></button>';
@@ -99,8 +88,6 @@ function render(foco){
       '<li><span>Você recebe a <b>minha resposta</b> confirmando o brinde.</span></li>' +
       '<li><span><b>Mostre a conversa na banca</b> do Suco Tio João e retire seu suco de 300 ml.</span></li></ol>' +
       '<a class="btn btn-orange" data-cta="suco-reabrir" href="' + esc(waLink()) + '" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>' +
-      '<div class="sc-ind"><b>Traga um amigo e ganhe mais um suco</b><p>Mande o link para um amigo. Venham <b>juntos à banca, hoje</b>: quando ele mostrar a mensagem dele com o seu código <b>' + esc(S.codigo) + '</b>, você leva mais um suco de 300 ml.</p>' +
-      '<a class="btn btn-line" data-cta="suco-indicar" href="' + esc(linkIndicar()) + '" target="_blank" rel="noopener">Indicar um amigo</a><p class="micro">Vale só hoje, 1 suco extra por pessoa, enquanto durar o estoque.</p></div>' +
       '<p class="micro sc-c">Pela mesma conversa eu te mando a sua simulação, sem compromisso.</p><button type="button" class="tq-back" data-back>← Corrigir minhas respostas</button>';
   }
   body.innerHTML = '<div class="tq-anim">' + h + '</div>';
@@ -125,7 +112,7 @@ function ligarEnvio(){
     S.nome = n; S.wa = fmtTel(d); if (!S.codigo) S.codigo = novoCodigo();   /* mesmo celular, mesmo código: 1 suco por pessoa */
     b.href = waLink(); guardar(true);
     if (ENVIAR_NETLIFY) {
-      var corpo = new URLSearchParams({ 'form-name': 'suco', origem: origem, codigo: S.codigo, objetivo: rotulo(S.obj), valor: S.valor, nome: n, whatsapp: S.wa, indicado_por: ref && ref !== S.codigo ? ref : '', consentimento: 'sim', empresa: form.empresa.value }).toString();
+      var corpo = new URLSearchParams({ 'form-name': 'suco', origem: origem, codigo: S.codigo, objetivo: rotulo(S.obj), valor: S.valor, nome: n, whatsapp: S.wa, consentimento: 'sim', empresa: form.empresa.value }).toString();
       var foi = false;
       try { foi = navigator.sendBeacon && navigator.sendBeacon('/', new Blob([corpo], { type: 'application/x-www-form-urlencoded' })); } catch (x) {}
       if (!foi) { try { fetch('/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: corpo }); } catch (x) {} }
