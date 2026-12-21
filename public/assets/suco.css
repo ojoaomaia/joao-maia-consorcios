@@ -32,3 +32,4 @@
 .sc-ind p{color:#D6D7DA;font-size:15px}
 .sc-ind .micro{color:var(--mist);font-size:13px;text-align:center}
 .sc-ind .btn{width:100%;color:#fff}
+.sc-ind p b{font:inherit;font-weight:700;color:#fff}

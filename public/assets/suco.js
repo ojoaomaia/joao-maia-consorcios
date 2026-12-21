@@ -68,7 +68,7 @@ function fmtTel(d){ return d.length > 6 ? '(' + d.slice(0,2) + ') ' + d.slice(2,
 function linkIndicar(){
   var url = location.origin + location.pathname + '?origem=indicacao&ref=' + encodeURIComponent(S.codigo);
   if (!/^https?:/.test(url)) url = 'https://joaomaiaconsorcios.netlify.app/suco/?origem=indicacao&ref=' + encodeURIComponent(S.codigo);
-  return 'https://wa.me/?text=' + encodeURIComponent('Peguei um Suco Tio João de graça! É só fazer uma simulação rápida pelo link e mandar no WhatsApp do João. Corre que são só 60 sucos: ' + url);
+  return 'https://wa.me/?text=' + encodeURIComponent('Peguei um Suco Tio João de graça! É só fazer uma simulação rápida pelo link, mandar no WhatsApp do João e me encontrar na banca hoje pra pegarmos juntos. São só 60 sucos: ' + url);
 }
 function opcoes(lista, atual){
   return '<div class="tq-opts" role="group">' + lista.map(function(o){
@@ -99,8 +99,8 @@ function render(foco){
       '<li><span>Você recebe a <b>minha resposta</b> confirmando o brinde.</span></li>' +
       '<li><span><b>Mostre a conversa na banca</b> do Suco Tio João e retire seu suco de 300 ml.</span></li></ol>' +
       '<a class="btn btn-orange" data-cta="suco-reabrir" href="' + esc(waLink()) + '" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>' +
-      '<div class="sc-ind"><b>Ganhe mais um suco</b><p>Mande o link para um amigo. Quando ele enviar a mensagem dele, você retira mais um suco de 300 ml na banca.</p>' +
-      '<a class="btn btn-line" data-cta="suco-indicar" href="' + esc(linkIndicar()) + '" target="_blank" rel="noopener">Indicar um amigo</a><p class="micro">1 suco extra por pessoa, enquanto durar o estoque.</p></div>' +
+      '<div class="sc-ind"><b>Traga um amigo e ganhe mais um suco</b><p>Mande o link para um amigo. Venham <b>juntos à banca, hoje</b>: quando ele mostrar a mensagem dele com o seu código <b>' + esc(S.codigo) + '</b>, você leva mais um suco de 300 ml.</p>' +
+      '<a class="btn btn-line" data-cta="suco-indicar" href="' + esc(linkIndicar()) + '" target="_blank" rel="noopener">Indicar um amigo</a><p class="micro">Vale só hoje, 1 suco extra por pessoa, enquanto durar o estoque.</p></div>' +
       '<p class="micro sc-c">Pela mesma conversa eu te mando a sua simulação, sem compromisso.</p><button type="button" class="tq-back" data-back>← Corrigir minhas respostas</button>';
   }
   body.innerHTML = '<div class="tq-anim">' + h + '</div>';
