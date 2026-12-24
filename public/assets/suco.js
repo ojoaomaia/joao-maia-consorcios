@@ -113,9 +113,12 @@ function ligarEnvio(){
     b.href = waLink(); guardar(true);
     if (ENVIAR_NETLIFY) {
       var corpo = new URLSearchParams({ 'form-name': 'suco', origem: origem, codigo: S.codigo, objetivo: rotulo(S.obj), valor: S.valor, nome: n, whatsapp: S.wa, consentimento: 'sim', empresa: form.empresa.value }).toString();
-      var foi = false;
-      try { foi = navigator.sendBeacon && navigator.sendBeacon('/', new Blob([corpo], { type: 'application/x-www-form-urlencoded' })); } catch (x) {}
-      if (!foi) { try { fetch('/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: corpo }); } catch (x) {} }
+      /* grava nos dois lugares: /api/suco (Netlify Blobs, lista do João) e Netlify Forms (quando estiver ligado) */
+      ['/api/suco', '/'].forEach(function(dest){
+        var foi = false;
+        try { foi = navigator.sendBeacon && navigator.sendBeacon(dest, new Blob([corpo], { type: 'application/x-www-form-urlencoded' })); } catch (x) {}
+        if (!foi) { try { fetch(dest, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: corpo }); } catch (x) {} }
+      });
     }
     gtag('event', 'suco_whatsapp', { origem: origem, objetivo: S.obj, valor: S.valor, pagina: location.pathname });
     setTimeout(function(){ S.step = 3; render(true); }, 300);

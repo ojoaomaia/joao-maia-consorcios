@@ -10,8 +10,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "4.16.19",
-    "@astrojs/sitemap": "3.2.1"
+    "@astrojs/sitemap": "3.2.1",
+    "@netlify/blobs": "11.1.12",
+    "astro": "4.16.19"
   },
-  "engines": { "node": ">=18.17.1" }
+  "engines": {
+    "node": ">=18.17.1"
+  }
 }
